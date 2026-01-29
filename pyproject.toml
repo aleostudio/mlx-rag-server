@@ -1,0 +1,39 @@
+[project]
+name = "mlx-gemma-rag-server"
+version = "1.0.0"
+description = "FastAPI server with MLX (Gemma), local RAG (FAISS), file upload, and conversational memory"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "fastapi==0.115.6",
+  "uvicorn[standard]==0.34.0",
+  "pydantic==2.10.4",
+  "python-multipart==0.0.20",
+  "python-dotenv==1.0.1",
+
+  # File parsing
+  "pypdf==5.1.0",
+  "python-docx==1.1.2",
+  "openpyxl==3.1.5",
+  "pandas==2.2.3",
+  "xlrd==2.0.1",
+
+  # Embeddings + vector search
+  "sentence-transformers==3.3.1",
+  "faiss-cpu==1.9.0.post1",
+  "numpy==2.2.1",
+
+  # MLX runtime
+  "mlx-lm==0.24.0",
+  "tqdm==4.67.1",
+
+  # Others
+  "pip>=25.3",
+  "mlx-vlm>=0.3.9",
+  "cryptography>=46.0.3",
+]
+
+[dependency-groups]
+dev = []
+
+[tool.uv]
+# (optional) you can keep this section empty; uv will still work fine
