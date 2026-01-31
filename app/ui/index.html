@@ -109,11 +109,6 @@
       <button class="btn primary" id="btnNewChat" type="button">New chat</button>
       <button class="btn danger" id="btnResetMemory" type="button">Reset memory</button>
       <div class="card">
-        <h3>Status</h3>
-        <div class="sep"></div>
-        <div class="small" id="healthLine">Checking server...</div>
-      </div>
-      <div class="card">
         <h3>Session</h3>
         <div class="sep"></div>
         <div class="row">
@@ -196,7 +191,6 @@
     const input = $("input");
     const btnSend = $("btnSend");
     const userIdInput = $("userId");
-    const healthLine = $("healthLine");
     const useRag = $("useRag");
     const topK = $("topK");
     const temp = $("temp");
@@ -414,19 +408,6 @@
 
       bubble.appendChild(btn);
       bubble.appendChild(sourcesDiv);
-    }
-
-    async function checkHealth() {
-      try {
-        const r = await fetch("/", { cache: "no-store" });
-        const j = await r.json();
-        healthLine.innerHTML = j?.ok 
-          ? `<div class="row"><div class="pill">Server <strong class="mono">OK</strong></div></div><div class="row"><div class="pill">Model <strong class="mono">${j.model_dir}</strong></div></div>`
-          : `<div class="pill">Server <strong class="mono">KO</strong></div>`;
-      } catch(e) {
-        console.error("Health check failed:", e);
-        healthLine.innerHTML = `<div class="row"><div class="pill">Server <strong class="mono">Unreachable</strong></div></div>`;
-      }
     }
 
     function renderDocs(docs) {
@@ -677,7 +658,6 @@
 
     setUserId(loadUserId());
     await refreshDocs();
-    await checkHealth();
     globalThis.setInterval(() => { void checkHealth(); }, 8000);
     focusComposer();
     autoScroll();

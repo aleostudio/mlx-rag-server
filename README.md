@@ -60,22 +60,24 @@ uv sync
 uv run python -m pip install huggingface-hub
 
 huggingface-cli login
+
+# or: "hf auth login", depending by the package version
 ```
 
 - Insert your Hugging Face token generated in [this page](https://huggingface.co/settings/tokens) similar to `hf_xxxxxxxxxx`.
 
-- Download your models with:
+- Download your models with the following command (using `huggingface-cli` or `hf` depending by the package version):
 
 ```bash
-huggingface-cli download \
-  mlx-community/gemma-3-27b-it-qat-4bit \
-  --local-dir models/gemma-3-27b-it-qat-4bit \
-  --local-dir-use-symlinks False
+# Old package version
+huggingface-cli download mlx-community/gemma-3-27b-it-qat-4bit --local-dir models/gemma-3-27b-it-qat-4bit --local-dir-use-symlinks False
 
-huggingface-cli download \
-  sentence-transformers/all-MiniLM-L6-v2 \
-  --local-dir models/all-MiniLM-L6-v2 \
-  --local-dir-use-symlinks False
+huggingface-cli download sentence-transformers/all-MiniLM-L6-v2 --local-dir models/all-MiniLM-L6-v2 --local-dir-use-symlinks False
+
+# New package version
+hf download mlx-community/gemma-3-27b-it-qat-4bit --local-dir models/gemma-3-27b-it-qat-4bit
+
+hf download sentence-transformers/all-MiniLM-L6-v2 --local-dir models/all-MiniLM-L6-v2
 ```
 
 [↑ index](#index)
@@ -95,8 +97,6 @@ cp .env.example .env
 - Run server with:
 
 ```bash
-source .venv/bin/activate
-
 uv run uvicorn app.main:app --host ${APP_HOST:-127.0.0.1} --port ${APP_PORT:-9000} --reload
 ```
 
